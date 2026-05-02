@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNG Games Store</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('background.jpg'); /* The name of your image file */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #ffd700; /* Gold color for the title */
+            text-shadow: 2px 2px 4px #000;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1000px;
+            background-color: rgba(0, 0, 0, 0.7); /* Translucent background for content */
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #00c3ff; /* Blue color from the logo */
+            box-shadow: 0 4px 15px rgba(0, 195, 255, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #00c3ff;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background-color: #222;
+            color: white;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            border: none;
+            background-color: #ffd700; /* Gold background */
+            color: black;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #e6c200;
+        }
+
+        .game-list {
+            margin-top: 2rem;
+        }
+
+        .game-item {
+            background-color: #111;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #00c3ff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .game-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .game-section {
+            margin-bottom: 1rem;
+        }
+
+        .game-label {
+            font-weight: bold;
+            color: #00c3ff;
+        }
+
+        .game-details {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .download-btn, .payment-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            border: none;
+            color: black;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-right: 1rem;
+        }
+
+        .download-btn {
+            background-color: #00c3ff;
+        }
+
+        .download-btn:hover {
+            background-color: #0099cc;
+        }
+
+        .payment-btn {
+            background-color: #4CAF50; /* Green for payment */
+            color: white;
+        }
+
+        .payment-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>DNG Games Store</h1>
+
+    <div class="container">
+        <div class="section" id="add-game">
+            <h2>Add New Game</h2>
+            <form id="gameForm">
+                <label for="title">Game Title:</label>
+                <input type="text" id="title" name="title" placeholder="e.g., Space Raiders" required>
+
+                <label for="price">Price (USD):</label>
+                <input type="number" id="price" name="price" placeholder="e.g., 9.99" step="0.01" required>
+
+                <label for="download_link">Download Link (Server URL):</label>
+                <input type="url" id="download_link" name="download_link" placeholder="e.g., https://your-server.com/download/game.zip" required>
+
+                <label for="system_requirements">System Requirements:</label>
+                <textarea id="system_requirements" name="system_requirements" placeholder="OS, Processor, Memory, Graphics, Storage..." required></textarea>
+
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" placeholder="A brief description of your game." required></textarea>
+
+                <button type="submit">Add Game</button>
+            </form>
+        </div>
+
+        <div class="section game-list">
+            <h2>Our Games</h2>
+            <div id="gameList">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Store games in an array for demonstration
+        let games = [];
+
+        // Function to render the list of games
+        function renderGames() {
+            const gameList = document.getElementById('gameList');
+            gameList.innerHTML = ''; // Clear current list
+
+            games.forEach((game, index) => {
+                const gameItem = document.createElement('div');
+                gameItem.className = 'game-item';
+
+                // Game details construction
+                let gameHtml = `
+                    <div class="game-header">
+                        <span class="game-title">${game.title}</span>
+                        <span class="game-price">$${game.price.toFixed(2)}</span>
+                    </div>
+                    <div class="game-section">
+                        <span class="game-label">Description:</span>
+                        <div class="game-details">${game.description}</div>
+                    </div>
+                    <div class="game-section">
+                        <span class="game-label">System Requirements:</span>
+                        <div class="game-details">${game.system_requirements.replace(/\n/g, '<br>')}</div>
+                    </div>
+                `;
+
+                // If the game is paid, show a payment button. If free (price is 0), show a download button.
+                if (game.price > 0) {
+                    gameHtml += `
+                        <button class="payment-btn" onclick="demoPayment(${game.price}, ${index})">Buy Now for $${game.price.toFixed(2)}</button>
+                    `;
+                } else {
+                    gameHtml += `
+                        <a href="${game.download_link}" target="_blank">
+                            <button class="download-btn">Free Download</button>
+                        </a>
+                    `;
+                }
+
+                gameItem.innerHTML = gameHtml;
+                gameList.appendChild(gameItem);
+            });
+        }
+
+        // Handle form submission to add a game
+        document.getElementById('gameForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent page refresh
+
+            const title = document.getElementById('title').value;
+            const price = parseFloat(document.getElementById('price').value);
+            const downloadLink = document.getElementById('download_link').value;
+            const systemRequirements = document.getElementById('system_requirements').value;
+            const description = document.getElementById('description').value;
+
+            const newGame = {
+                title: title,
+                price: price,
+                download_link: downloadLink,
+                system_requirements: systemRequirements,
+                description: description
+            };
+
+            games.push(newGame);
+            renderGames(); // Refresh the game list
+            this.reset(); // Clear the form
+        });
+
+        // DEMO Payment Function
+        function demoPayment(amount, gameIndex) {
+            alert(`This is a DEMO payment. In a real application, you would connect to Stripe or PayPal.\n\nSimulating payment for $${amount.toFixed(2)} for '${games[gameIndex].title}'...`);
+
+            // Simulating a successful payment
+            setTimeout(() => {
+                alert(`Payment successful! You can now access your download. Your (non-functional) download link is: ${games[gameIndex].download_link}`);
+                // In a real scenario, you'd provide the download link here.
+            }, 2000);
+        }
+
+        // Initial render (will be empty)
+        renderGames();
+    </script>
+</body>
+</html>
